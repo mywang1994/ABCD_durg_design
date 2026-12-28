@@ -111,16 +111,6 @@ Please note that statistical figures may lose some clarity when exported directl
 
 ## Parameters and Implementation
 
-| Setting | Default |
-| --- | --- |
-| Topology / scaffold / pharmacophore / shape distance weights | 0.25 each |
-| Mapping distance bound / pairwise edit bound | 0.92 / 2 |
-| Training group size | 3–6 |
-| Joint state distance | `d_G + 5 d_R` |
-| Target / basin / pocket / chemistry weights | 1 / 0.3 / 0.1 / 0.1 |
-| Seed / initialization coefficients | 0.15 / 0.15 |
-| Structural initialization probability | 0.5 |
-| Initialization-group training attempt fraction | 0.25 |
 
 Model defaults, loss weights, geometry thresholds and evaluation parameters are in [configs/defaults.json](configs/defaults.json). Training uses `config.py` and CLI arguments; evaluation reads the JSON `evaluation` section.
 
