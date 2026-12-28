@@ -93,7 +93,6 @@ For SA, QED and a six-point Lipinski-like score:
 python eval/evaluate_properties.py molecules.csv
 ```
 
-SA uses the [RDKit SA score](https://github.com/rdkit/rdkit/blob/master/Contrib/SA_Score/sascorer.py), from 1 (easy) to 10 (difficult); [QED](https://www.rdkit.org/docs/source/rdkit.Chem.QED.html) ranges from 0 to 1. Lipinski awards one point for each of HBD ≤ 5, HBA ≤ 10, MW < 500, LogP ≤ 5, rotatable bonds ≤ 10 and TPSA ≤ 140. Rotatable bonds use RDKit's Strict definition.
 
 For docking-based ligand efficiency against one CrossDocked receptor:
 
@@ -102,7 +101,9 @@ python -m pip install vina meeko gemmi
 python eval/evaluate_le.py molecules.sdf --receptor pocket.pdb --reference-sdf reference.sdf
 ```
 
-LE is `-Vina affinity / heavy-atom count`, averaged per molecule. [Vina redocking](https://autodock-vina.readthedocs.io/en/latest/docking_python.html) uses one fixed search box for all molecules. The optional reference ligand defines the box; otherwise it covers the supplied pocket. Use `--center` and `--box-size` for an explicit box. PDB receptors are prepared with Meeko; incomplete residues must be repaired, or supplied as a prepared rigid PDBQT. Ligands retain their supplied protonation state; SMILES inputs receive an ETKDGv3 conformer.
+LE is `-Vina affinity / heavy-atom count`, averaged per molecule.
+The optional reference ligand defines the box; otherwise it covers the supplied pocket. 
+Use `--center` and `--box-size` for an explicit box. PDB receptors are prepared with Meeko; incomplete residues must be repaired, or supplied as a prepared rigid PDBQT. Ligands retain their supplied protonation state; SMILES inputs receive an ETKDGv3 conformer.
 
 Both scripts accept a SMILES string, SMILES CSV, `.smi`/`.txt`, or SDF and write per-molecule CSV plus same-stem JSON means and sample SD. Use `--output results.csv` to set the destination. Supply valid molecules; duplicates are retained, and calculation errors stop execution. LE requires connected molecules and a valid receptor. Settings are under `evaluation.properties` and `evaluation.docking` in `configs/defaults.json`.
 
