@@ -106,6 +106,8 @@ LE is `-Vina affinity / heavy-atom count`, averaged per molecule. [Vina redockin
 
 Both scripts accept a SMILES string, SMILES CSV, `.smi`/`.txt`, or SDF and write per-molecule CSV plus same-stem JSON means and sample SD. Use `--output results.csv` to set the destination. Supply valid molecules; duplicates are retained, and calculation errors stop execution. LE requires connected molecules and a valid receptor. Settings are under `evaluation.properties` and `evaluation.docking` in `configs/defaults.json`.
 
+Please note that statistical figures may lose some clarity when exported directly，Thanks to GXX6Astra’s one-click optimization feature, we have included high-resolution versions in the paper. If you require even higher-resolution images, please feel free to contact us.
+
 ## Parameters and Implementation
 
 | Setting | Default |
